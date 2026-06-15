@@ -1,0 +1,57 @@
+{
+  "ok": true,
+  "data": {
+    "check": "backend",
+    "backend": {
+      "type": "user",
+      "anchor": "<workspace>/.openloop",
+      "state_root": "<openloop-home>/workbenches/<project-id>/state",
+      "state_home": "<openloop-home>",
+      "state_home_source": "OPENLOOP_HOME",
+      "locality": "user",
+      "shared": false,
+      "sync": {
+        "capable": false,
+        "status": "not_applicable"
+      },
+      "validated": true
+    },
+    "valid": true,
+    "blocking_issue_count": 0,
+    "checks": ["backend"],
+    "issues": [],
+    "suggested_commands": [
+      "openloop status --json",
+      "openloop validate --check all --json"
+    ],
+    "next_actions": [
+      {
+        "kind": "inspect",
+        "label": "Inspect workbench status",
+        "command": "openloop status --json",
+        "safe": true,
+        "requires_decision": false,
+        "missing_input": []
+      },
+      {
+        "kind": "validate",
+        "label": "Validate workbench state",
+        "command": "openloop validate --check all --json",
+        "safe": true,
+        "requires_decision": false,
+        "missing_input": []
+      }
+    ]
+  },
+  "meta": {
+    "schema_version": 1,
+    "command": "validate",
+    "workbench": {
+      "project_id": "<project-id>",
+      "backend": "user",
+      "anchor": "<workspace>/.openloop",
+      "state_root": "<openloop-home>/workbenches/<project-id>/state"
+    }
+  },
+  "warnings": []
+}

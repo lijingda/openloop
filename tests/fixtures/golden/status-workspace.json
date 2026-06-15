@@ -1,0 +1,106 @@
+{
+  "ok": true,
+  "data": {
+    "initialized": true,
+    "project": {
+      "id": "<project-id>",
+      "name": "<project-name>"
+    },
+    "backend": {
+      "type": "workspace",
+      "anchor": "<workspace>/.openloop",
+      "state_root": "<workspace>/.openloop/state",
+      "locality": "workspace",
+      "shared": false,
+      "sync": {
+        "capable": false,
+        "status": "not_applicable"
+      },
+      "validated": true
+    },
+    "counts": {
+      "open_items": 0,
+      "unprocessed_signals": 0,
+      "blocked_items": 0,
+      "agenda_entries": 0
+    },
+    "latest_event": {
+      "id": "<event-id>",
+      "created_at": "<timestamp>"
+    },
+    "validation": {
+      "ok": true,
+      "blocking_issue_count": 0
+    },
+    "workflow": {
+      "default_profile": "coding.standard",
+      "recommended_path": [
+        "triaging",
+        "diagnosing",
+        "shaping",
+        "fixing_or_codifying",
+        "verifying",
+        "institutionalizing",
+        "monitoring"
+      ],
+      "guidance": {
+        "profile": "coding.standard",
+        "role": "advisory",
+        "legality_source": "global_stage_graph",
+        "transition_effect": "ranks_recommendations_only",
+        "summary": "Workflow profiles rank recommendations and explain stage guidance only. Any transition allowed by the global stage graph remains available regardless of profile.",
+        "recommended_path": [
+          "triaging",
+          "diagnosing",
+          "shaping",
+          "fixing_or_codifying",
+          "verifying",
+          "institutionalizing",
+          "monitoring"
+        ]
+      }
+    },
+    "suggested_commands": [
+      "openloop agenda list --json",
+      "openloop item list --open --json",
+      "openloop signal list --disposition unprocessed --json"
+    ],
+    "next_actions": [
+      {
+        "kind": "list",
+        "label": "List agenda entries",
+        "command": "openloop agenda list --json",
+        "safe": true,
+        "requires_decision": false,
+        "missing_input": []
+      },
+      {
+        "kind": "list",
+        "label": "List loop items",
+        "command": "openloop item list --open --json",
+        "safe": true,
+        "requires_decision": false,
+        "missing_input": []
+      },
+      {
+        "kind": "list",
+        "label": "List signals",
+        "command": "openloop signal list --disposition unprocessed --json",
+        "safe": true,
+        "requires_decision": false,
+        "missing_input": []
+      }
+    ]
+  },
+  "meta": {
+    "schema_version": 1,
+    "command": "status",
+    "workbench": {
+      "project_id": "<project-id>",
+      "backend": "workspace",
+      "anchor": "<workspace>/.openloop",
+      "state_root": "<workspace>/.openloop/state"
+    }
+  },
+  "warnings": []
+}
