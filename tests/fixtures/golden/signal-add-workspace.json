@@ -1,0 +1,77 @@
+{
+  "ok": true,
+  "data": {
+    "signal": {
+      "key": "signal-golden-contract",
+      "id": "<signal-id>",
+      "summary": "Golden contract should pin signal add JSON.",
+      "source": {
+        "kind": "test",
+        "ref": "golden"
+      },
+      "dedupe_key": "golden:signal",
+      "disposition": "unprocessed",
+      "linked_item_keys": [],
+      "created_at": "<timestamp>",
+      "updated_at": "<timestamp>",
+      "suggested_commands": [
+        "openloop signal show signal-golden-contract --json",
+        "openloop item create --from-signal signal-golden-contract --file item.json"
+      ],
+      "next_actions": [
+        {
+          "kind": "inspect",
+          "label": "Inspect signal",
+          "command": "openloop signal show signal-golden-contract --json",
+          "safe": true,
+          "requires_decision": false,
+          "missing_input": []
+        },
+        {
+          "kind": "mutate",
+          "label": "Create loop item",
+          "command": "openloop item create --from-signal signal-golden-contract --file item.json",
+          "safe": false,
+          "requires_decision": true,
+          "missing_input": []
+        }
+      ]
+    },
+    "suggested_commands": [
+      "openloop signal show signal-golden-contract --json",
+      "openloop item create --from-signal signal-golden-contract --file item.json"
+    ],
+    "next_actions": [
+      {
+        "kind": "inspect",
+        "label": "Inspect signal",
+        "command": "openloop signal show signal-golden-contract --json",
+        "safe": true,
+        "requires_decision": false,
+        "missing_input": []
+      },
+      {
+        "kind": "mutate",
+        "label": "Create loop item",
+        "command": "openloop item create --from-signal signal-golden-contract --file item.json",
+        "safe": false,
+        "requires_decision": true,
+        "missing_input": []
+      }
+    ]
+  },
+  "meta": {
+    "schema_version": 1,
+    "command": "signal.add",
+    "workbench": {
+      "project_id": "<project-id>",
+      "backend": "workspace",
+      "anchor": "<workspace>/.openloop",
+      "state_root": "<workspace>/.openloop/state"
+    },
+    "event_id": "<event-id>",
+    "idempotency_key": "golden-signal-001",
+    "idempotent_replay": false
+  },
+  "warnings": []
+}

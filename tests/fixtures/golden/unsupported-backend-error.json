@@ -1,0 +1,28 @@
+{
+  "ok": false,
+  "error": {
+    "code": "unsupported_backend",
+    "message": "Only --backend workspace and --backend user are implemented. git and custom backends are later scope.",
+    "details": {
+      "requested_backend": "git",
+      "supported_backends": ["workspace", "user"],
+      "later_backends": ["git", "custom"],
+      "discovery": {
+        "cwd": "<workspace>"
+      }
+    },
+    "candidates": [],
+    "suggested_commands": [
+      "openloop init --backend workspace",
+      "openloop init --backend user"
+    ],
+    "valid_values": {
+      "backends": ["workspace", "user", "git", "custom"]
+    }
+  },
+  "meta": {
+    "schema_version": 1,
+    "command": "init"
+  },
+  "warnings": []
+}

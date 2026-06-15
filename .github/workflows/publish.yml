@@ -1,0 +1,79 @@
+name: Publish npm
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: npm-publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+          package-manager-cache: false
+
+      - name: Derive npm version from tag
+        id: version
+        shell: bash
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          VERSION="${TAG#v}"
+
+          if [[ "$TAG" == "$VERSION" ]]; then
+            echo "::error::Release tag must start with v, for example v0.1.1"
+            exit 1
+          fi
+
+          node - "$VERSION" <<'NODE'
+          const version = process.argv[2];
+          const stableSemver = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
+          const prereleaseSemver =
+            /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)-[0-9A-Za-z.-]+$/;
+
+          if (!stableSemver.test(version) && !prereleaseSemver.test(version)) {
+            console.error(`Invalid release tag version: ${version}`);
+            process.exit(1);
+          }
+          NODE
+
+          DIST_TAG="latest"
+          if [[ "$VERSION" == *-* ]]; then
+            DIST_TAG="next"
+          fi
+
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "dist_tag=$DIST_TAG" >> "$GITHUB_OUTPUT"
+
+      - run: npm ci
+
+      - name: Set package version from tag
+        run: npm version "${{ steps.version.outputs.version }}" --no-git-tag-version --allow-same-version
+
+      - name: Check npm version is not already published
+        run: |
+          if npm view "@lijingda/openloop@${{ steps.version.outputs.version }}" version >/dev/null 2>&1; then
+            echo "::error::@lijingda/openloop@${{ steps.version.outputs.version }} is already published"
+            exit 1
+          fi
+
+      - run: npm run format:check
+      - run: npm run build
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run lint
+      - run: npm pack --dry-run
+      - run: npm publish --access public --tag "${{ steps.version.outputs.dist_tag }}"

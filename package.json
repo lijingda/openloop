@@ -1,0 +1,50 @@
+{
+  "name": "@lijingda/openloop",
+  "version": "0.1.0",
+  "description": "Agent-facing loop engineering state kernel CLI.",
+  "type": "module",
+  "bin": {
+    "openloop": "bin/openloop.js"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "pretest": "npm run build",
+    "test": "vitest run",
+    "test:unit": "vitest run tests/unit",
+    "pretest:integration": "npm run build",
+    "test:integration": "vitest run tests/integration",
+    "pretest:e2e": "npm run build",
+    "test:e2e": "vitest run tests/e2e",
+    "dev": "tsx src/cli.ts",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "commander": "12.1.0",
+    "ulid": "2.3.0",
+    "zod": "3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.2",
+    "eslint": "9.17.0",
+    "prettier": "3.4.2",
+    "tsx": "4.19.2",
+    "typescript": "5.7.2",
+    "typescript-eslint": "8.18.0",
+    "vitest": "2.1.8"
+  }
+}
