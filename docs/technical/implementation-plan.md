@@ -45,7 +45,7 @@ Recommended package shape:
 ```json
 {
   "name": "@lijingda/openloop",
-  "version": "0.0.0",
+  "version": "<release-version>",
   "type": "module",
   "bin": {
     "openloop": "./bin/openloop.js"
@@ -59,6 +59,9 @@ Recommended package shape:
   }
 }
 ```
+
+The concrete package version lives in the root `package.json` and is the release
+source of truth.
 
 Rationale:
 
@@ -881,9 +884,10 @@ npm publish posture:
 - include source maps if useful for debugging;
 - avoid `postinstall` scripts;
 - use `npm pack --dry-run` in CI to verify package contents;
-- use Changesets or an equivalent release-note/versioning workflow once the
-  first public npm release exists;
-- use provenance or trusted publishing when repository ownership is ready.
+- treat `package.json.version` as the release source of truth;
+- derive Git tags and GitHub Releases from the package version on `main`;
+- publish through npm trusted publishing from GitHub Actions when repository
+  ownership is ready.
 
 ## Risk Register
 
