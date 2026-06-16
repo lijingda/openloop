@@ -40,8 +40,9 @@ describe("release workflow", () => {
 });
 
 async function readWorkflow(): Promise<string> {
-  return readFile(
+  const content = await readFile(
     new URL("../../.github/workflows/publish.yml", import.meta.url),
     "utf8",
   );
+  return content.replace(/\r\n/g, "\n");
 }
