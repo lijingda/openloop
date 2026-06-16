@@ -31,6 +31,21 @@ describe("OpenLoop workbench CLI", () => {
     expect(result.stdout).toContain("validate");
   });
 
+  test("prints the package version from both version flags", async () => {
+    const cwd = await tempDir();
+    const packageJson = JSON.parse(
+      await readFile(new URL("../../../package.json", import.meta.url), "utf8"),
+    ) as { version: string };
+
+    for (const flag of ["-V", "--version"]) {
+      const result = await runOpenLoop([flag], { cwd });
+
+      expect(result.status).toBe(0);
+      expect(result.stdout.trim()).toBe(packageJson.version);
+      expect(result.stderr).toBe("");
+    }
+  });
+
   test("requires an explicit backend for init", async () => {
     const cwd = await tempDir();
     const result = await runOpenLoop(["init"], { cwd });

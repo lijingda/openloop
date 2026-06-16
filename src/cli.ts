@@ -1,4 +1,5 @@
 import { Command } from "commander";
+import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
 
 import { listAgenda, showAgenda } from "./app/agenda_service.js";
@@ -64,7 +65,10 @@ import {
 } from "./storage/discovery.js";
 import { loadWorkbench, toWorkbenchMeta } from "./storage/workbench.js";
 
-const VERSION = "0.0.0";
+const packageJson = createRequire(import.meta.url)("../package.json") as {
+  version: string;
+};
+const VERSION = packageJson.version;
 
 type CommandResult<T> = {
   data: T;

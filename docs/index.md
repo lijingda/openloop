@@ -43,6 +43,8 @@ They are intentionally kept separate from the user-facing path:
   ownership boundaries, and red lines.
 - [`technical/implementation-plan.md`](technical/implementation-plan.md):
   implementation architecture and staged plan.
+- [`technical/release.md`](technical/release.md): version source of truth,
+  GitHub Release automation, and npm trusted publishing setup.
 
 When changing command behavior, schemas, lifecycle semantics, state storage, or
 agent-facing recovery surfaces, read the relevant product design documents
